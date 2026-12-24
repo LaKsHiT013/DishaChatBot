@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Disha</title>
-  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <!-- Floating Dots Background -->
@@ -24,19 +24,19 @@
       <span class="chat-options"></span>
     </div>
     <div class="chat-body">
-      <div class="message typing-indicator">
+      <div class="typing-indicator" hidden>
         <div class="dot"></div>
         <div class="dot"></div>
         <div class="dot"></div>
       </div>
     </div>
     <div class="chat-footer">
-        <input id="messageInput" type="text" placeholder="Type a message..." />
-        <button id="sendButton" class="send-button">➤</button>
-        <span class="microphone-icon">🎤</span>
+        <input id="messageInput" type="text" placeholder="Type a message..." aria-label="Message" maxlength="2000" />
+        <button id="sendButton" class="send-button" aria-label="Send">➤</button>
+        <button id="micButton" class="send-button" aria-label="Record a question">🎤</button>
     </div>
   </div>
 
-  <script src="static/script.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

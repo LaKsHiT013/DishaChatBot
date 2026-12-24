@@ -1,36 +1,15 @@
-from langchain_community.vectorstores import Pinecone as PC
-from dotenv import load_dotenv
-import os
+"""Show what the retriever finds for a question: python RAG/rag_retrieve.py "HoD of CSE" """
 
-# Load environment variables
-load_dotenv()
-os.getenv("GOOGLE_API_KEY")
-os.getenv("PINECONE_API_KEY")
+import argparse
 
-from pinecone import Pinecone
+import rag
 
-# Function to retrieve top documents from Pinecone
-def retrieve_top_documents(question, top_k=2):
-    # Setup Pinecone and embeddings
-    pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
-    index_name = "iiitn"  # Ensure this matches the index used for storing data
-
-    # Connect to the existing index
-    docsearch = Pinecone(index_name=index_name, api_key=os.getenv("PINECONE_API_KEY"))
-
-    # Use the retriever to get relevant documents
-    retriever = docsearch.as_retriever()
-    top_documents = retriever.get_relevant_documents(question, k=top_k)
-
-    # Return the top documents
-    return top_documents
-
-# Example usage
-question = "Hod of CSE"
-top_documents = retrieve_top_documents(question)
-
-# Display the results
-for i, doc in enumerate(top_documents):
-    print(f"Document {i + 1}:")
-    print(doc.page_content)
-    print("-" * 50)
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Show what the retriever finds for a question")
+    parser.add_argument("question")
+    parser.add_argument("-k", type=int, default=rag.TOP_K, help="number of entries to show")
+    args = parser.parse_args()
+    for i, document in enumerate(rag.retrieve(args.question, args.k), 1):
+        print(f"{i}. {document['name']} (score {document['score']:.3f})")
+        print(document["details"][:500])
+        print("-" * 50)

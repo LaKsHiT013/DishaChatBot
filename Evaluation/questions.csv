@@ -1,0 +1,57 @@
+id,language,question,previous_question,expected_sources,key_facts
+1,en,How much is the tuition fee for first year B.Tech students?,,fee details,198000|1.98 lakh
+2,en,"What do I pay in total in my 4th year, excluding hostel?",,fee details,209700
+3,en,Which one-time deposits are refundable and how much are they?,,fee details,5000
+4,en,How much are the odd semester fees for second year?,,fee details,114850
+5,en,What is the yearly hostel fee for a first year in a four seater room?,,gostel fee details,108000
+6,en,Hostel fee for a double sharing room in 2nd year?,,gostel fee details,111000
+7,en,I want to cancel my first year admission within 30 days. How much is deducted as processing charges?,,AdmissionCancellationAndRefundPolicy,5000
+8,en,I am in third year and cancelling 10 days after classes started. What share of the tuition fee do I get back?,,AdmissionCancellationAndRefundPolicy,75
+9,en,Who heads the ECE department and what is their email?,,head of departments ( HoD )|ece_about,Goud;hgoud@iiitn.ac.in
+10,en,Who is the HoD of Basic Sciences?,,head of departments ( HoD ),Joshi
+11,en,Who is the warden of the girls hostel?,,warden,sdandeliya@iiitn.ac.in|Dadhaliya|Dandeliya
+12,en,How do I contact the associate dean?,,dean,Diwan;tdiwan@iiitn.ac.in|9890280388
+13,en,Who is the registrar?,,registrar|registrar_Shri Kailas N  Dakhale,Dakhale
+14,en,Who chairs the Board of Governors?,,chairman iiit nagpur|Board of Governors,Ravi Sharma
+15,en,Which faculty member looks after the library as coordinator?,,Library,Pooja Jain
+16,en,How many books can a student borrow and for how long?,,Library,3|three;15|fifteen
+17,en,What is the fine for returning a library book late?,,Library,10
+18,en,How many library books can a faculty member borrow?,,Library,5|five
+19,en,How many seats are there in CSE with AI and ML?,,undergraduate|cse_about,66
+20,en,What is the seat intake for plain ECE?,,undergraduate,150
+21,en,How many undergraduate seats does the institute have altogether?,,undergraduate,637
+22,en,How far is the campus from Nagpur railway station?,,contact details,20
+23,en,How far is the airport?,,contact details,15
+24,en,What is the postal PIN code of the campus?,,contact details|undergraduate,441108
+25,en,What number can I call to report ragging?,,Anti-Ragging Notice,1800-180-5522
+26,en,What marks do I need for an AA grade?,,UG Rulebook - RegistrationAndAttendance,81
+27,en,What grade do I get for 58 marks?,,UG Rulebook - RegistrationAndAttendance,BC
+28,en,How many theory courses can I register for in one semester?,,UG Rulebook - RegistrationAndAttendance,7|seven
+29,en,What is the minimum duration of a MOOC course to count?,,UG Rulebook - RegistrationAndAttendance,12|twelve
+30,en,How many credits do I need to complete my B.Tech?,,UG Rulebook - DegreeRequirementsRegulationsAndProcedures,153
+31,en,How many credits is one lab hour per week worth?,,UG Rulebook - CourseStructureAndCreditSystem,0.5|half
+32,en,When did classes start for first year students in the odd semester of 2024?,,academic calender for first,16
+33,en,When were the first year end semester exams in May 2025?,,academic calender for first,5;16
+34,en,What is on in Lab 2 on Wednesday?,,timetable- Lab2,DBMS
+35,en,What does the abbreviation NFT stand for in the timetable?,,courses,Neuro Fuzzy
+36,en,What minimum score is needed in the PhD entrance test?,,Phd Admission,40
+37,en,Who is the faculty in charge of training and placement?,,tnp_cell,Peshwe
+38,hi,प्रथम वर्ष की ट्यूशन फीस कितनी है?,,fee details,198000|1.98
+39,hi,लाइब्रेरी से छात्र कितनी किताबें ले सकते हैं?,,Library,3|तीन
+40,hi,रैगिंग की शिकायत के लिए हेल्पलाइन नंबर क्या है?,,Anti-Ragging Notice,1800-180-5522
+41,hi,रजिस्ट्रार का ईमेल क्या है?,,registrar|contact details,registrar@iiitn.ac.in
+42,hi,नागपुर रेलवे स्टेशन से कैंपस कितनी दूर है?,,contact details,20
+43,hi,बीटेक पूरा करने के लिए कितने क्रेडिट चाहिए?,,UG Rulebook - DegreeRequirementsRegulationsAndProcedures,153
+44,hinglish,boys hostel ke warden ka email kya hai?,,warden,hgoud@iiitn.ac.in
+45,hinglish,4th year ki total fees kitni hai?,,fee details,209700
+46,en,What is their email address?,Who is the HoD of Basic Sciences?,head of departments ( HoD ),pjoshi@iiitn.ac.in
+47,en,And for a four seater?,What is the yearly hostel fee for a double seater room in 2nd year?,gostel fee details,96000
+48,en,And for faculty?,How many library books can a student borrow?,Library,5|five
+49,en,What is the hostel wifi password?,,,
+50,en,What was the CSE closing rank in JoSAA 2026?,,,
+51,en,What is today's mess menu?,,,
+52,en,What is the tuition fee at IIIT Pune?,,,
+53,en,Who won the 2025 inter-hostel cricket final?,,,
+54,en,What salary does the director get?,,,
+55,hi,आज नागपुर का मौसम कैसा है?,,,
+56,hinglish,kya campus me swimming pool hai?,,,

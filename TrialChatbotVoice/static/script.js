@@ -1,93 +1,111 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const messageInput = document.getElementById('messageInput');
-    const sendButton = document.getElementById('sendButton');
-    const chatBody = document.querySelector('.chat-body');
-    const microphoneIcon = document.querySelector('.microphone-icon');
-  
-    let mediaRecorder;
-    let audioChunks = [];
-    let isRecording = false;
-  
-    // Function to add initial system message
-    function displayWelcomeMessage() {
-        const welcomeMessage = document.createElement('div');
-        welcomeMessage.classList.add('system-message');
-        welcomeMessage.textContent = "Hi! How can I help you?";
-        chatBody.appendChild(welcomeMessage);
-        chatBody.scrollTop = chatBody.scrollHeight;
+document.addEventListener('DOMContentLoaded', () => {
+  const messageInput = document.getElementById('messageInput');
+  const sendButton = document.getElementById('sendButton');
+  const micButton = document.getElementById('micButton');
+  const chatBody = document.querySelector('.chat-body');
+  const typingIndicator = document.querySelector('.typing-indicator');
+
+  const history = [];
+  let recorder = null;
+  let busy = false;
+
+  function addMessage(text, className, sources = []) {
+    const element = document.createElement('div');
+    element.className = `message ${className}`;
+    element.textContent = text;
+    if (sources.length) {
+      const note = document.createElement('div');
+      note.className = 'sources';
+      note.textContent = `Sources: ${sources.join(', ')}`;
+      element.appendChild(note);
     }
-  
-    // Call displayWelcomeMessage immediately on load
-    displayWelcomeMessage();
-  
-    function sendMessage() {
-        const messageText = messageInput.value.trim();
-  
-        if (messageText) {
-            const messageElement = document.createElement('div');
-            messageElement.classList.add('message');
-            messageElement.textContent = messageText;
-  
-            chatBody.appendChild(messageElement);
-            messageInput.value = '';
-            chatBody.scrollTop = chatBody.scrollHeight;
-        }
+    chatBody.insertBefore(element, typingIndicator);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function setBusy(value) {
+    busy = value;
+    typingIndicator.hidden = !value;
+    sendButton.disabled = value;
+    micButton.disabled = value;
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  async function post(url, options) {
+    const response = await fetch(url, { method: 'POST', ...options });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+    return data;
+  }
+
+  async function sendMessage() {
+    const message = messageInput.value.trim();
+    if (!message || busy) return;
+    messageInput.value = '';
+    addMessage(message, 'user');
+    setBusy(true);
+    try {
+      const data = await post('/process-message', {
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, history: history.slice(-6) }),
+      });
+      addMessage(data.response, 'bot', data.sources);
+      history.push({ role: 'user', content: message }, { role: 'assistant', content: data.response });
+    } catch (error) {
+      addMessage(error.message, 'error');
+    } finally {
+      setBusy(false);
+      messageInput.focus();
     }
-  
-    sendButton.addEventListener('click', sendMessage);
-  
-    messageInput.addEventListener('keypress', function (event) {
-        if (event.key === 'Enter') {
-            event.preventDefault();
-            sendMessage();
-        }
-    });
-  
-    microphoneIcon.addEventListener('click', async function () {
-        if (!isRecording) {
-            startRecording();
-        } else {
-            await stopRecording();
-        }
-    });
-  
-    async function startRecording() {
-        audioChunks = [];
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mediaRecorder = new MediaRecorder(stream);
-  
-        mediaRecorder.ondataavailable = (event) => {
-            audioChunks.push(event.data);
-        };
-  
-        mediaRecorder.start();
-        isRecording = true;
-        microphoneIcon.textContent = "🔴";
+  }
+
+  async function transcribe(blob) {
+    setBusy(true);
+    try {
+      const body = new FormData();
+      body.append('audio', blob, 'recording');
+      const { text } = await post('/transcribe', { body });
+      if (text) messageInput.value = text; // let the user check it before sending
+      else addMessage("I couldn't hear anything. Please try again.", 'error');
+    } catch (error) {
+      addMessage(error.message, 'error');
+    } finally {
+      setBusy(false);
+      messageInput.focus();
     }
-  
-    async function stopRecording() {
-        mediaRecorder.stop();
-        isRecording = false;
-        microphoneIcon.textContent = "🎤";
-  
-        mediaRecorder.onstop = async () => {
-            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
-            const formData = new FormData();
-            formData.append('audio', audioBlob, 'audio.wav');
-  
-            try {
-                const response = await fetch('/transcribe', {
-                    method: 'POST',
-                    body: formData
-                });
-                const data = await response.json();
-                if (data.text) {
-                    messageInput.value = data.text; // Set transcribed text in input box
-                }
-            } catch (error) {
-                console.error('Error transcribing audio:', error);
-            }
-        };
+  }
+
+  async function toggleRecording() {
+    if (recorder) {
+      recorder.stop();
+      return;
     }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      addMessage('Please allow microphone access to use voice input.', 'error');
+      return;
+    }
+    const chunks = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (event) => chunks.push(event.data);
+    recorder.onstop = () => {
+      const type = recorder.mimeType;
+      stream.getTracks().forEach((track) => track.stop());
+      recorder = null;
+      micButton.textContent = '🎤';
+      transcribe(new Blob(chunks, { type }));
+    };
+    recorder.start();
+    micButton.textContent = '🔴';
+  }
+
+  sendButton.addEventListener('click', sendMessage);
+  micButton.addEventListener('click', toggleRecording);
+  messageInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing) sendMessage();
   });
-  
+
+  addMessage('Hi! How can I help you?', 'bot');
+});

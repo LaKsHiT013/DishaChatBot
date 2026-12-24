@@ -1,6 +1,7 @@
-langchain
-langchain_google_genai
-langchain_community
-pinecone
-google.generativeai
-PyPDF2
+av<19  # faster-whisper 1.2 breaks with av 19
+faster-whisper~=1.2
+flask~=3.1
+google-genai~=3.12
+pinecone~=11.1
+python-dotenv~=1.2
+streamlit~=1.69
